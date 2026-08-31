@@ -43,27 +43,12 @@ function ProfileDAO(db) {
 
         // Create user document
         const user = {};
-        if (firstName) {
-            user.firstName = firstName;
-        }
-        if (lastName) {
-            user.lastName = lastName;
-        }
-        if (address) {
-            user.address = address;
-        }
-        if (bankAcc) {
-            user.bankAcc = bankAcc;
-        }
-        if (bankRouting) {
-            user.bankRouting = bankRouting;
-        }
-        if (ssn) {
-            user.ssn = ssn;
-        }
-        if (dob) {
-            user.dob = dob;
-        }
+        const fields = { firstName, lastName, address, bankAcc, bankRouting, ssn, dob };
+        Object.keys(fields).forEach(key => {
+            if (fields[key]) {
+                user[key] = fields[key];
+            }
+        });
         /*
         // Fix for A7 - Sensitive Data Exposure
         // Store encrypted ssn and DOB
